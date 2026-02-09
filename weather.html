@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>weather</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        h1{
+            color: rgb(233, 17, 53);
+            text-align: center;
+        }
+        .container{
+            width: 500px;
+            height: 500px;
+            box-shadow: 0px 0px 20px black;
+            margin: auto;
+            padding: 10px;
+            background:linear-gradient(rgb(0, 208, 255),rgb(174, 16, 150),#3cd164);
+        }
+        .search{
+            width: 80%;
+            margin:50px auto;
+            display: flex;
+            border-radius: 10px 0px 0px 10px;
+        }
+        .search Input[type="search"]{
+            padding: 10px;
+            font-size: 15px;
+            width: 100%;
+            border: 1px solid grey;
+            border: 10px;
+             border-radius:10px 0px 0px 10px;
+          
+        }
+        .search .fa-search{
+            padding: 10px;
+            font-size: 30px;
+            background:#0738d8;
+            color:white;
+            border: 1px solid grey;
+            border-radius: 0px 10px 10px 0px;
+            width:80px;
+        }
+        .cloud_img{
+            height:100px;
+            width:100px;
+            margin: auto;
+            display: flex;
+        }
+        .cloud_img .img{
+            height:100px;
+            width:100px;
+            display: flex;
+        }
+        .temperature{
+            margin: auto;
+            width: 20%;
+            font-size: 25px;
+        }
+        .templates{
+            height: auto;
+            display: flex;
+            justify-content:center;
+           
+        }
+        .templates div{
+            padding: 10px;
+            height: 100px;
+            width: 200px;
+            border-radius: 15px;
+            margin: 10px;
+            text-align: center;
+            line-height: 100px;
+            font-size: 20px;
+            color:black;
+            font-family: arial;
+            background: linear-gradient(hwb(0 78% 17%));
+        }
+        .hide_div{
+            display:none;
+        }
+        .name{
+            text-align:center;
+            color:black;
+            font-size: 20px;
+            font-style: bold;
+        }
+       
+
+@media(max-width:668px){
+    .search{
+        width:98%;
+        font-size:15px;
+    }
+    .templates{
+        display:block;
+    }
+    .container{
+            width: auto;
+            height: auto;
+            box-shadow: 0px 0px 20px black;
+            margin: auto;
+            padding: 10px;
+            background:linear-gradient(aqua,#d13cb8);
+        }
+       
+        
+}
+
+
+</style>
+
+
+</head>
+<body>
+    <h1>WEATHER  APP</h1>
+    <div class="container">
+    <div class="search">
+    <input type="search" class="SearchInput"  placeholder="search...">
+    <div class="fa fa-search"></div>
+  </div>
+  <div class="name"></div>
+  <div class="hide_div"></div>
+    <div class="cloud_img"> 
+    <img src="image/cloud.jpg" class="img_icon"></div>
+    <div class="temperature"><i>Temperature</i>40<sup>0</sup>C</div>
+    <div class="templates">
+    <label><i>Windspeed</i></label>
+    <div class="windspeed"><marquee direction="right">30km/hour</marquee></div>
+    <label><i>Humidity</i></label>
+    <div class="humidity"><marquee direction="right">10%</marquee></div>
+    
+    </div>
+    </div>
+
+
+
+    <script>
+        var SearchResult=document.querySelector(".SearchInput");
+         var SearchIcon=document.querySelector(".fa-search");
+         var temperature=document.querySelector(".temperature");
+         var humidity=document.querySelector(".humidity");
+         var windspeed=document.querySelector(".windspeed");
+         var hidden=document.querySelector(".hide_div");
+         var image=document.querySelector(".img_icon");
+        var names=document.querySelector(".name");
+        
+         
+         SearchIcon.addEventListener("click",()=>{
+            weatherResult(SearchResult.value);
+         });
+         var url="https://api.openweathermap.org/data/2.5/weather?q=";
+         var id="c98973448ba56dab359e2a42f9926eb8";
+         function weatherResult(city){
+            fetch(url+`${city}&units=metric&appid=${id}`).then(res=>res.json()).then(data=>{
+                console.log(data);
+                temperature.innerHTML=`${Math.round(data.main.temp)}<sup>0</sup>C`;
+                windspeed.innerText=data.wind.speed+" km/hour";
+                humidity.innerText=data.main.humidity+"%";
+                 hidden.style.display="block";
+                 names.innerText=data.name;
+
+
+                if(data.weather[0].description=="scattered clouds"){
+                    image.src="image/cloud.jpg";
+                }else if(data.weather[0].description=="haze"){
+                    image.src="image/sun.jpg";
+                }
+                else if(data.weather[0].description=="clearsky"){
+                    image.src="image/sky.jpg";
+                }
+
+
+                
+            });
+            }
+
+        
+
+    </script>
+</body>
+</html>
